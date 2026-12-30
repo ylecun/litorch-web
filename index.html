@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LiTorch — Interactive Scheme for Deep Learning &amp; Scientific Computing</title>
+  <meta name="description" content="An interactive Scheme environment for deep learning and scientific computing built on PyTorch's C++ tensor engine, with native C++17 compilation, AOT Triton, and OpenXLA / PJRT.">
+  <link rel="canonical" href="https://litorch.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LiTorch">
+  <meta property="og:description" content="An interactive Scheme environment for deep learning and scientific computing, built on PyTorch's C++ tensor engine.">
+  <meta property="og:url" content="https://litorch.org/">
+  <link rel="icon" href="assets/mark.svg">
+  <script>
+    try {
+      const saved = localStorage.getItem("lt-theme");
+      if (saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="wrap topline">
+      <a href="#top" class="brand">
+        <img src="assets/mark.svg" width="36" height="30" alt="">
+        LiTorch
+      </a>
+
+      <nav class="topnav" aria-label="Main">
+        <a href="https://docs.litorch.org/">Docs</a>
+        <a href="https://docs.litorch.org/tutorials.html">Tutorials</a>
+        <a href="https://docs.litorch.org/examples.html">Examples</a>
+        <a href="https://docs.litorch.org/benchmarks.html">Benchmarks</a>
+        <a href="https://docs.litorch.org/catalog.html">Packages</a>
+        <a href="https://github.com/ylecun/litorch/blob/main/paper/litorch_paper.pdf">Paper</a>
+      </nav>
+
+      <div class="tools">
+        <a class="icon-btn" aria-label="LiTorch on GitHub" href="https://github.com/ylecun/litorch">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23A11.4 11.4 0 0 1 12 6.16c1.02 0 2.05.14 3.01.4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.88.12 3.18a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.49 5.93.44.37.82 1.1.82 2.23v3.31c0 .32.21.69.83.58A12 12 0 0 0 12 .4Z"/></svg>
+        </a>
+        <div class="divider"></div>
+        <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="https://docs.litorch.org/">Docs</a>
+      <a href="https://docs.litorch.org/tutorials.html">Tutorials</a>
+      <a href="https://docs.litorch.org/examples.html">Examples</a>
+      <a href="https://docs.litorch.org/benchmarks.html">Benchmarks</a>
+      <a href="https://docs.litorch.org/catalog.html">Packages</a>
+      <a href="https://github.com/ylecun/litorch/blob/main/paper/litorch_paper.pdf">Technical paper (PDF)</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Hero -->
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Open Source · Apache 2.0 · Zero Python at Runtime</div>
+          <h1>LiTorch</h1>
+          <p class="tagline">An interactive Scheme environment for deep learning and scientific computing, built on PyTorch’s C++ tensor engine.</p>
+          <p class="sub">Prototype interactively at a live REPL, compile to native C++17, AOT Triton GPU kernels, or OpenXLA / Shardy over pure-C PJRT — all in one homoiconic language.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://docs.litorch.org/installation.html">
+              Get started
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn secondary" href="https://docs.litorch.org/">
+              Read the docs
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <a class="btn secondary" href="https://github.com/ylecun/litorch/blob/main/paper/litorch_paper.pdf">
+              Technical paper
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <a class="btn secondary" href="https://github.com/ylecun/litorch">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23A11.4 11.4 0 0 1 12 6.16c1.02 0 2.05.14 3.01.4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.88.12 3.18a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.49 5.93.44.37.82 1.1.82 2.23v3.31c0 .32.21.69.83.58A12 12 0 0 0 12 .4Z"/></svg>
+              GitHub
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/surface.svg" width="440" height="335" alt="Wireframe plot of a two-variable surface">
+        </div>
+      </div>
+
+      <!-- Interactive Code Showcase -->
+      <section aria-labelledby="code-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="code-heading">One language from prototype to native speed</h2>
+            <p>Write interactive Scheme with PyTorch tensors, then lower the same expressions to C++17, AOT Triton, or OpenXLA without leaving the REPL.</p>
+          </div>
+          <a class="more" href="https://docs.litorch.org/quickstart.html">
+            Quickstart guide
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="codebox samples">
+          <div class="codehead">
+            <div role="tablist" aria-label="LiTorch code examples">
+              <button role="tab" aria-selected="true" id="tab-0" aria-controls="panel-0"
+                data-note="First-class libtorch tensors with dot-notation methods, [slice] indexing, and automatic differentiation."
+                data-href="https://docs.litorch.org/tensors.html"
+                data-label="Explore tensor operations">Tensors &amp; Autograd</button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-1" aria-controls="panel-1"
+                data-note="Write a model once in lib/nnlib and auto-tune it across PyTorch, Triton, CUDA Graphs, OpenXLA, and OpenVINO."
+                data-href="https://docs.litorch.org/nnlib.html"
+                data-label="Explore nnlib &amp; auto-tuning">Neural Networks</button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-2" aria-controls="panel-2"
+                data-note="Fuse multi-layer forward + reverse-mode AD into a single OpenXLA / Shardy SPMD executable via pure-C PJRT."
+                data-href="https://docs.litorch.org/xla.html"
+                data-label="Explore OpenXLA &amp; Shardy">OpenXLA &amp; Shardy</button>
+              <button role="tab" aria-selected="false" tabindex="-1" id="tab-3" aria-controls="panel-3"
+                data-note="Transpile Scheme functions directly to C++17 shared libraries with OpenMP or embed inline C++ in the same file."
+                data-href="https://docs.litorch.org/compiler.html"
+                data-label="Explore the C++17 compiler">Native C++17</button>
+            </div>
+            <div class="codehead-right">
+              <span class="lang-tag">Scheme</span>
+              <button type="button" class="copy icon-btn" aria-label="Copy code" title="Copy code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-0" aria-labelledby="tab-0"><pre tabindex="0"><code><span class="c1">;; Create tensors with PyTorch's C++ engine and differentiate any expression</span>
+(<span class="k">define</span> <span class="nf">w</span> (<span class="nb">tensor</span> <span class="ss">'((1.0 2.0) (3.0 4.0))</span> <span class="ss">'requires-grad</span> <span class="mi">#t</span>))
+(<span class="k">define</span> <span class="nf">x</span> (<span class="nb">tensor-randn</span> <span class="ss">'(2 2)</span>))
+
+(<span class="k">define</span> <span class="nf">loss</span> (<span class="nb">tensor-sum</span> (<span class="nf">*</span> (<span class="nb">tensor-matmul</span> w x) (<span class="nb">tensor-matmul</span> w x))))
+(<span class="nf">loss.backward!</span>)
+(<span class="nf">println</span> w.grad)</code></pre></div>
+
+          <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden><pre tabindex="0"><code><span class="c1">;; Define a hardware-agnostic Transformer in nnlib and auto-tune for the host GPU</span>
+(<span class="k">import</span> <span class="s">"nnlib"</span> <span class="k">as</span> <span class="ss">'nn</span>)
+(<span class="k">import</span> <span class="s">"dl_opt"</span>)
+
+(<span class="k">define</span> <span class="nf">net</span>
+  (<span class="nb">nn.Sequential</span>
+    (<span class="nb">nn.TransformerBlock</span> <span class="mi">512</span> <span class="mi">8</span> <span class="ss">'norm</span> <span class="ss">'rmsnorm</span> <span class="ss">'mlp</span> <span class="ss">'swiglu</span>)
+    (<span class="nb">nn.RMSNorm</span> <span class="mi">512</span>)
+    (<span class="nb">nn.Linear</span> <span class="mi">512</span> <span class="mi">10</span>)))
+
+(<span class="k">define</span> <span class="nf">tuned</span> (<span class="nf">auto-tune-model</span> net (<span class="nb">tensor-randn</span> <span class="ss">'(8 256 512)</span>) <span class="ss">'mode</span> <span class="ss">'both</span>))
+(<span class="k">define</span> <span class="nf">infer</span> (<span class="nf">tuned</span> <span class="ss">'infer-model</span>))</code></pre></div>
+
+          <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden><pre tabindex="0"><code><span class="c1">;; 2D Data + Tensor Parallel Megatron MLP via OpenXLA Shardy (zero Python)</span>
+(<span class="k">import</span> <span class="s">"xla"</span>)
+(<span class="nf">xla-init!</span> <span class="ss">'cuda</span>)
+
+(<span class="k">define</span> <span class="nf">mesh</span> (<span class="nf">xla-mesh</span> <span class="ss">'((data 2) (model 2))</span>))
+(<span class="k">define</span> <span class="nf">megatron-vag</span>
+  (<span class="nf">xla-value-and-grad</span>
+    (<span class="k">lambda</span> (x y w1 w2)
+      (<span class="k">let*</span> ((h    (<span class="nf">xla-sharding-constraint</span> (<span class="nf">xla-relu</span> (<span class="nf">xla-matmul</span> x w1)) <span class="ss">'("data" "model")</span>))
+             (pred (<span class="nf">xla-matmul</span> h w2)))
+        (<span class="nf">xla-mse-loss</span> pred y)))
+    <span class="ss">'mesh</span> mesh
+    <span class="ss">'in-shardings</span> <span class="ss">'(("data" #f) ("data" #f) (#f "model") ("model" #f))</span>))</code></pre></div>
+
+          <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden><pre tabindex="0"><code><span class="c1">;; Lush-style C++17 compilation right inside a Scheme file</span>
+(<span class="k">define-native</span> (fib-native (n <span class="ss">'int</span>)) -&gt; <span class="ss">'int</span>
+  (<span class="k">if</span> (&lt;= n <span class="mi">1</span>) n (+ (fib-native (- n <span class="mi">1</span>)) (fib-native (- n <span class="mi">2</span>)))))
+
+<span class="c1">;; Or auto-fuse elementwise tensor ops into AOT Triton (.metal / .cubin / .spv)</span>
+(<span class="k">import</span> <span class="s">"dl_opt"</span>)
+(<span class="k">define-optimized</span> (gated-act u b)
+  (+ (* (<span class="nf">nn-sigmoid</span> u) (<span class="nf">tanh</span> u)) b))</code></pre></div>
+
+          <div class="codefoot">
+            <span data-tab-note>First-class libtorch tensors with dot-notation methods, [slice] indexing, and automatic differentiation.</span>
+            <a class="more" data-tab-link href="https://docs.litorch.org/tensors.html">
+              Explore tensor operations
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Six Core Capabilities -->
+      <section aria-labelledby="features-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="features-heading">Why LiTorch</h2>
+            <p>Combining the interactive fluidity of Lisp, the tensor engine of PyTorch, and native C++ / GPU / TPU compilation.</p>
+          </div>
+          <a class="more" href="https://docs.litorch.org/teaser.html">
+            Coming from PyTorch
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="pillars">
+          <a class="card" href="https://docs.litorch.org/compiler.html">
+            <div class="card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <strong>No two-language barrier</strong>
+            <p>Direct-threaded bytecode VM, Lush-style C++17 transpiler (<code>define-native</code>, <code>c-inline</code>), OpenMP <code>parallel-for</code>, and dynamic C/C++ FFI in a single file.</p>
+          </a>
+
+          <a class="card indigo" href="https://docs.litorch.org/nnlib.html">
+            <div class="card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <strong>First-class PyTorch &amp; <code>nnlib</code></strong>
+            <p>Full <code>libtorch</code> tensors, autograd, <code>{infix}</code> math, ResNet, ConvNeXt, ViT, GPT, JEPA (<code>DistilJEPA</code>, <code>CTPJEPA</code>), Diffusion, Fixed-Point DEQ, and Hugging Face <code>.safetensors</code>.</p>
+          </a>
+
+          <a class="card blue" href="https://docs.litorch.org/xla.html">
+            <div class="card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <strong>Zero-Python GPU &amp; TPU compilers</strong>
+            <p>AOT Triton (<code>.metal</code>, <code>.cubin</code>, <code>.spv</code>), OpenXLA / StableHLO / Shardy over pure-C PJRT (CPU, CUDA, TPU, ROCm, MPS), OpenVINO, and <code>auto-tune-model</code>.</p>
+          </a>
+
+          <a class="card teal" href="https://docs.litorch.org/homoiconicity_autograd.html">
+            <div class="card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <strong>Homoiconic AI &amp; verification</strong>
+            <p>Code is data: AST-level DL graph optimizer (<code>dl_opt</code>), Z3 static tensor shape verification (<code>shape_verify</code>), source-to-source AD (<code>ad_compile</code>), and VM tracing.</p>
+          </a>
+
+          <a class="card amber" href="https://docs.litorch.org/ide.html">
+            <div class="card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <strong>Live interactive workflow</strong>
+            <p>Non-blocking Qt 6 GUI, Matplotlib-style plotting (<code>plot</code>), self-hosted IDE, <code>(break)</code> / <code>Ctrl-C</code> lexical debugger, and SSH/Slurm remote GPU sessions.</p>
+          </a>
+
+          <a class="card slate" href="https://docs.litorch.org/gc.html">
+            <div class="card-top">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </div>
+            <strong>Deterministic memory &amp; portability</strong>
+            <p>Intrusive O(1) reference-counting GC with Bacon-Rajan cycle collection, zero-GIL C++17 data loading, and builds on Linux, macOS (Apple Silicon), and Windows.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Measured Benchmarks -->
+      <section aria-labelledby="bench-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="bench-heading">Measured performance</h2>
+            <p>Head-to-head results on NVIDIA H200 SXM, Apple Silicon M5, and Intel Arc 140V across AOT Triton, OpenXLA / Shardy PJRT, and CUDA Graphs.</p>
+          </div>
+          <a class="more" href="https://docs.litorch.org/benchmarks.html">
+            Full benchmark tables
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-val">2.22<span> PFLOPS</span></div>
+            <div class="metric-label">4× H200 Shardy SPMD</div>
+            <div class="metric-detail">BF16 SwiGLU forward (3.37× scaling over 1× H200 XLA, zero Python).</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">6.94<span>×</span></div>
+            <div class="metric-label">Whole-graph AD on H200</div>
+            <div class="metric-detail">67M-element 9-op forward + backward via OpenXLA PJRT vs PyTorch Eager.</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">6.78<span>×</span></div>
+            <div class="metric-label">Native Metal on Apple M5</div>
+            <div class="metric-detail">Pure-Scheme AOT Triton <code>.metal</code> shaders vs Eager MPS (zero Python).</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">1.24<span>×</span></div>
+            <div class="metric-label">GPT-1.3B vs <code>torch.compile</code></div>
+            <div class="metric-detail">24-layer GPT-1.3B inference on H200 (251k tok/s, Hopper FP8 + CUDA Graphs).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ecosystem -->
+      <section aria-labelledby="ecosystem-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="ecosystem-heading">Modular ecosystem</h2>
+            <p>Core libraries ship in the main repository; five official sibling repositories install cleanly with <code>./lipip</code>.</p>
+          </div>
+          <a class="more" href="https://docs.litorch.org/catalog.html">
+            Browse all packages
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="hubs">
+          <a class="entry" href="https://github.com/ylecun/litorch">
+            <i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg></i>
+            <span>
+              <b>LiTorch Core</b>
+              <small>Language, VM, C++17 compiler, tensors, <code>nnlib</code>, JEPA, Diffusion, Fixed-Point, Triton, OpenXLA, GUI/IDE/Plot, OS &amp; RPC.</small>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <a class="entry" href="https://docs.litorch.org/pkg-math.html">
+            <i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg></i>
+            <span>
+              <b>LiTorch Math</b>
+              <small>Numerical methods, optimization, PDE solvers, SAT/MaxSAT, combinatorial optimization, graphs, Nevergrad, symbolic regression, prob, GOFAI, Lean 4 &amp; FAISS.</small>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <a class="entry" href="https://docs.litorch.org/pkg-sim.html">
+            <i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg></i>
+            <span>
+              <b>LiTorch Simulation</b>
+              <small>MuJoCo physics &amp; robotics, MPC/iLQR trajectory control, reinforcement learning (DQN/PPO/TD3/SAC/MCTS), and raylib 2D/3D rendering.</small>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <a class="entry" href="https://docs.litorch.org/pkg-modelzoo.html">
+            <i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></i>
+            <span>
+              <b>LiTorch Model Zoo</b>
+              <small>Pretrained Hugging Face models for language (Llama 3, Qwen3, Gemma, DeepSeek-V3, Mamba), vision (DINOv2/v3, V-JEPA 2), VLM, speech, generation &amp; detection.</small>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <a class="entry" href="https://docs.litorch.org/pkg-ide.html">
+            <i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></i>
+            <span>
+              <b>LiTorch IDE</b>
+              <small>Self-hosted Qt 6 IDE with Emacs/Standard/Vim modes, live REPL, Matplotlib-style plotting, and remote GPU cluster monitors.</small>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <a class="entry" href="https://docs.litorch.org/pkg-cad.html">
+            <i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></i>
+            <span>
+              <b>LiTorch CAD</b>
+              <small>Hardware-accelerated OpenGL 3.3 scenes, OpenCSG parametric modeling, and CGAL exact B-Rep solid geometry with STL/OBJ export.</small>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Build & Resources -->
+      <section aria-labelledby="start-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="start-heading">Build from source in minutes</h2>
+            <p>Requires Git, a C++17 compiler, and PyTorch’s C++ libraries (<code>libtorch</code>). macOS setup script and Windows WSL2 / MSVC guides included.</p>
+          </div>
+        </div>
+
+        <div class="install-grid">
+          <div class="codebox">
+            <div class="codehead">
+              <span class="lang-tag">Shell</span>
+              <button type="button" class="copy icon-btn" aria-label="Copy code" title="Copy code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code>git clone https://github.com/ylecun/litorch.git
+cd litorch
+make -j$(nproc)
+./litorch</code></pre>
+            <div class="codefoot">
+              <span>Full Linux, macOS (Apple Silicon), and Windows instructions</span>
+              <a class="more" href="https://docs.litorch.org/installation.html">
+                Installation guide
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-list">
+            <a class="entry" href="https://docs.litorch.org/tutorials.html">
+              <span>
+                <b>32-Chapter Tutorial</b>
+                <small>Step-by-step introduction for Python and PyTorch users.</small>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="entry" href="https://docs.litorch.org/examples.html">
+              <span>
+                <b>80 Runnable Examples</b>
+                <small>Complete Scheme programs across all six repositories.</small>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="entry" href="https://docs.litorch.org/api.html">
+              <span>
+                <b>API Reference</b>
+                <small>2,189 documented symbols linked to source lines on GitHub.</small>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="entry" href="https://github.com/ylecun/litorch/blob/main/paper/litorch_paper.pdf">
+              <span>
+                <b>LiTorch Technical Paper (PDF)</b>
+                <small>Architecture, compiler pipeline, homoiconic AI, and benchmarks.</small>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <div><strong>LiTorch</strong> · Yann LeCun, AMI Labs &amp; Courant Institute, NYU</div>
+        <div class="foot-links">
+          <a href="https://docs.litorch.org/">Documentation</a>
+          <a href="https://docs.litorch.org/benchmarks.html">Benchmarks</a>
+          <a href="https://github.com/ylecun/litorch/blob/main/paper/litorch_paper.pdf">Technical paper</a>
+          <a href="https://github.com/ylecun/litorch">GitHub</a>
+          <a href="https://github.com/ylecun/litorch-doc">Docs repo</a>
+        </div>
+      </div>
+      <p class="foot-meta">
+        Released under the <a href="LICENSE">Apache License 2.0</a>. Self-hosted fonts:
+        <a href="assets/vendor/inter-LICENSE.txt">Inter</a> and
+        <a href="assets/vendor/jetbrains-mono-LICENSE.txt">JetBrains Mono</a>.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

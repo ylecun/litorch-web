@@ -164,8 +164,18 @@ a, button {
 }
 
 .brand img {
-  width: 36px;
-  height: 30px;
+  width: 42px;
+  height: 31px;
+  object-fit: contain;
+}
+
+.brand .mark-dark,
+[data-theme="dark"] .brand .mark-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand .mark-dark {
+  display: block;
 }
 
 .brand:hover {
@@ -838,7 +848,7 @@ footer {
     font-size: 22px;
   }
   .brand img {
-    width: 32px;
+    width: 36px;
     height: 27px;
   }
   .codehead {
